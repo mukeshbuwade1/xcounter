@@ -1,23 +1,27 @@
-import logo from './logo.svg';
+import {useState} from 'react';
 import './App.css';
 
 function App() {
+  const [count, setCount] = useState(0);
+
+  const onIncrement = () => {
+    setCount(prevCount => prevCount + 1);
+  };
+
+  const onDecrement = () => {
+    setCount(prevCount => prevCount - 1);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="main-content">
+      <h1>Counter App</h1>
+      <p>{`Count: ${count}`}</p>
+      <button type="button" onClick={onIncrement}>
+        Increment
+      </button>
+      <button type="button" onClick={onDecrement}>
+        Decrement
+      </button>
     </div>
   );
 }
